@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-bg: #0a0a0b;
+  --color-surface: #121214;
+  --color-surface-elevated: #1a1a1e;
+  --color-card: #121214;
+  --color-card-foreground: #f4f4f5;
+  --color-foreground: #f4f4f5;
+  --color-muted: #1f1f24;
+  --color-muted-foreground: #a1a1aa;
+  --color-border: #27272a;
+  --color-primary: #e4e4e7;
+  --color-primary-foreground: #0a0a0b;
+  --color-secondary: #1a1a1e;
+  --color-secondary-foreground: #e4e4e7;
+  --color-ring: #a1a1aa;
+  --color-accent: #c8ccd4;
+  --color-accent-foreground: #0a0a0b;
+  --color-success: #34d399;
+  --color-danger: #f87171;
+  --color-danger-foreground: #0a0a0b;
+  --color-warning: #fbbf24;
+  --color-chart-1: #94a3b8;
+  --color-chart-2: #64748b;
+  --color-chart-3: #cbd5e1;
+  --color-chart-4: #78716c;
+  --color-chart-5: #a8a29e;
+  --color-quantum: #7dd3fc;
+  --color-classical: #a1a1aa;
+
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}

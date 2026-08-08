@@ -1,0 +1,12 @@
+node_modules
+.vercel
+.output
+dist
+*.log
+.DS_Store
+screenshots
+artifacts
+.env
+.env.*
+!.env.example
+.node_modules.lock
