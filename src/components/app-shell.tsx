@@ -1,17 +1,18 @@
-"use client";
+﻿"use client";
 
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Atom, CandlestickChart, EyeOff, Bot, Radio } from "lucide-react";
+import { Atom, CandlestickChart, EyeOff, Bot, Radio, Flame } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { UserButton } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { Button } from "@/components/ui/button";
 
 const NAV = [
-  { to: "/", label: "Forecast", icon: Atom },
-  { to: "/trade", label: "Trade", icon: CandlestickChart },
-  { to: "/structure", label: "Hidden", icon: EyeOff },
-  { to: "/agent", label: "Agent", icon: Bot },
+  { to: "/", label: "Challenge", icon: Flame },
+  { to: "/forecast", label: "Charts", icon: Atom },
+  { to: "/trade", label: "Manual", icon: CandlestickChart },
+  { to: "/structure", label: "Behind scenes", icon: EyeOff },
+  { to: "/agent", label: "Old robot", icon: Bot },
 ] as const;
 
 function AuthSlot() {
@@ -49,11 +50,11 @@ export function AppShell({
             </div>
             <div className="min-w-0 hidden sm:block">
               <p className="text-sm font-semibold tracking-tight">
-                Quantum Forecast
+                Super Heavy
               </p>
               <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
                 <Radio className="h-3 w-3 text-success" />
-                Live · paper broker · microstructure
+                Practice money · robot trades for you
               </p>
             </div>
           </div>
@@ -62,7 +63,7 @@ export function AppShell({
             {NAV.map(({ to, label, icon: Icon }) => {
               const active =
                 to === "/"
-                  ? pathname === "/"
+                  ? pathname === "/" || pathname.startsWith("/challenge")
                   : pathname.startsWith(to);
               return (
                 <Link

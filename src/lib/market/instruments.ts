@@ -79,7 +79,77 @@ export const WATCHLIST: InstrumentMeta[] = [
     sector: "Index ETF",
     color: "var(--color-chart-2)",
   },
+  {
+    symbol: "TQQQ",
+    name: "ProShares UltraPro QQQ",
+    sector: "3x Bull ETF",
+    color: "var(--color-chart-3)",
+  },
+  {
+    symbol: "SQQQ",
+    name: "ProShares UltraPro Short QQQ",
+    sector: "3x Bear ETF",
+    color: "var(--color-chart-4)",
+  },
+  {
+    symbol: "SOXL",
+    name: "Direxion Daily Semi Bull 3X",
+    sector: "3x Bull ETF",
+    color: "var(--color-chart-5)",
+  },
+  {
+    symbol: "SOXS",
+    name: "Direxion Daily Semi Bear 3X",
+    sector: "3x Bear ETF",
+    color: "var(--color-chart-1)",
+  },
+  {
+    symbol: "AMD",
+    name: "Advanced Micro Devices",
+    sector: "Semiconductors",
+    color: "var(--color-chart-2)",
+  },
+  {
+    symbol: "PLTR",
+    name: "Palantir Technologies",
+    sector: "Software",
+    color: "var(--color-chart-3)",
+  },
+  {
+    symbol: "COIN",
+    name: "Coinbase Global",
+    sector: "Crypto",
+    color: "var(--color-chart-4)",
+  },
+  {
+    symbol: "MARA",
+    name: "Marathon Digital",
+    sector: "Crypto",
+    color: "var(--color-chart-5)",
+  },
+  {
+    symbol: "UVXY",
+    name: "ProShares Ultra VIX ST Futures",
+    sector: "Volatility",
+    color: "var(--color-chart-1)",
+  },
 ];
+
+/** High-beta day-trade universe for the $100 → $1k challenge */
+export const DAY_TRADE_UNIVERSE = [
+  "TQQQ",
+  "SQQQ",
+  "SOXL",
+  "SOXS",
+  "TSLA",
+  "NVDA",
+  "AMD",
+  "PLTR",
+  "COIN",
+  "MARA",
+  "QQQ",
+  "UVXY",
+] as const;
 
 /** @deprecated use WATCHLIST — kept alias for imports */
 export const INSTRUMENTS = WATCHLIST;
