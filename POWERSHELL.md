@@ -69,10 +69,13 @@ powershell -ExecutionPolicy Bypass -File .\scripts\windows\Start-QuantumForecast
 
 | Path | What it is |
 |------|------------|
-| `/` | Live quantum forecast |
-| `/trade` | Paper broker + hidden PFOF/routing |
+| `/` or `/challenge` | Super Heavy paper challenge (robot trades for you) |
+| `/forecast` | Live quantum forecast |
+| `/trade` | Manual paper broker + hidden PFOF/routing |
 | `/structure` | What retail apps hide |
-| `/agent` | Continuous paper trading agent |
+| `/agent` | Older client-side paper agent |
+
+The autonomous book is saved locally as `data/autopilot-state.json` (not committed). Delete that file or use Hard reset for a fresh $100 book. |
 
 ---
 

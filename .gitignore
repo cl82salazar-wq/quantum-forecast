@@ -10,3 +10,7 @@ artifacts
 .env.*
 !.env.example
 .node_modules.lock
+
+# Local paper autopilot book (survives restarts; do not commit)
+data/*
+!data/.gitkeep
