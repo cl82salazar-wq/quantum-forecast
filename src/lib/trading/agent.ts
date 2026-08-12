@@ -188,7 +188,8 @@ export function runAgentTick(opts: {
 
   const eq = equity(account);
   const notional = eq * config.riskPerTrade;
-  let qty = Math.max(1, Math.floor(notional / pick.last));
+  // Fractional shares — critical for $100 books
+  let qty = Math.floor((notional / pick.last) * 10_000) / 10_000;
 
   // Position limits
   const pos = account.positions[pick.symbol];
@@ -215,10 +216,10 @@ export function runAgentTick(opts: {
     }
     qty = Math.min(qty, held);
   } else {
-    // Cap by cash
-    const maxByCash = Math.floor(account.cash / pick.last);
+    // Cap by cash (fractional)
+    const maxByCash = Math.floor((account.cash / pick.last) * 10_000) / 10_000;
     qty = Math.min(qty, maxByCash);
-    if (qty <= 0) {
+    if (qty * pick.last < 0.5) {
       return {
         account,
         decision: {

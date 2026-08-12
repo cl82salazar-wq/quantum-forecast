@@ -43,6 +43,9 @@ export type PaperAccount = {
 };
 
 export const DEFAULT_CASH = 100_000;
+/** Grok Super Heavy challenge: $100 → $1,000 in 2 market days */
+export const CHALLENGE_CASH = 100;
+export const CHALLENGE_TARGET = 1_000;
 
 export function createAccount(cash = DEFAULT_CASH): PaperAccount {
   return {
@@ -54,7 +57,7 @@ export function createAccount(cash = DEFAULT_CASH): PaperAccount {
         id: uid(),
         type: "deposit",
         cashDelta: cash,
-        note: `Paper deposit $${cash.toLocaleString()}`,
+        note: `Paper deposit $${cash.toLocaleString(undefined, { maximumFractionDigits: 2 })}`,
         at: Date.now(),
       },
     ],
@@ -62,6 +65,12 @@ export function createAccount(cash = DEFAULT_CASH): PaperAccount {
     brokerPfofTotal: 0,
     createdAt: Date.now(),
   };
+}
+
+/** Fractional share qty (4 dp) for small-account day trading */
+export function normalizeQty(qty: number): number {
+  if (!Number.isFinite(qty) || qty <= 0) return 0;
+  return Math.floor(qty * 10_000) / 10_000;
 }
 
 function uid() {
@@ -115,9 +124,10 @@ export type PlaceOrderResult =
 
 export function placeMarketOrder(input: PlaceOrderInput): PlaceOrderResult {
   const { symbol, side, last, sigmaAnn } = input;
-  const qty = Math.floor(input.qty);
+  const qty = normalizeQty(input.qty);
   if (qty <= 0) return { ok: false, error: "Quantity must be positive" };
   if (last <= 0) return { ok: false, error: "No market price" };
+  if (qty * last < 0.5) return { ok: false, error: "Notional too small (< $0.50)" };
 
   const seed =
     input.seed ??

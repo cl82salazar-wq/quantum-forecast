@@ -11,9 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AgentRouteImport } from './routes/agent'
+import { Route as ChallengeRouteImport } from './routes/challenge'
+import { Route as ForecastRouteImport } from './routes/forecast'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as StructureRouteImport } from './routes/structure'
 import { Route as TradeRouteImport } from './routes/trade'
+import { Route as ApiAutopilotRouteImport } from './routes/api/autopilot'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,6 +27,16 @@ const IndexRoute = IndexRouteImport.update({
 const AgentRoute = AgentRouteImport.update({
   id: '/agent',
   path: '/agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChallengeRoute = ChallengeRouteImport.update({
+  id: '/challenge',
+  path: '/challenge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForecastRoute = ForecastRouteImport.update({
+  id: '/forecast',
+  path: '/forecast',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -41,6 +54,11 @@ const TradeRoute = TradeRouteImport.update({
   path: '/trade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAutopilotRoute = ApiAutopilotRouteImport.update({
+  id: '/api/autopilot',
+  path: '/api/autopilot',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -50,49 +68,82 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agent': typeof AgentRoute
+  '/challenge': typeof ChallengeRoute
+  '/forecast': typeof ForecastRoute
   '/login': typeof LoginRoute
   '/structure': typeof StructureRoute
   '/trade': typeof TradeRoute
+  '/api/autopilot': typeof ApiAutopilotRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agent': typeof AgentRoute
+  '/challenge': typeof ChallengeRoute
+  '/forecast': typeof ForecastRoute
   '/login': typeof LoginRoute
   '/structure': typeof StructureRoute
   '/trade': typeof TradeRoute
+  '/api/autopilot': typeof ApiAutopilotRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agent': typeof AgentRoute
+  '/challenge': typeof ChallengeRoute
+  '/forecast': typeof ForecastRoute
   '/login': typeof LoginRoute
   '/structure': typeof StructureRoute
   '/trade': typeof TradeRoute
+  '/api/autopilot': typeof ApiAutopilotRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/agent' | '/login' | '/structure' | '/trade' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/agent'
+    | '/challenge'
+    | '/forecast'
+    | '/login'
+    | '/structure'
+    | '/trade'
+    | '/api/autopilot'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/agent' | '/login' | '/structure' | '/trade' | '/api/auth/$'
+  to:
+    | '/'
+    | '/agent'
+    | '/challenge'
+    | '/forecast'
+    | '/login'
+    | '/structure'
+    | '/trade'
+    | '/api/autopilot'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
     | '/agent'
+    | '/challenge'
+    | '/forecast'
     | '/login'
     | '/structure'
     | '/trade'
+    | '/api/autopilot'
     | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgentRoute: typeof AgentRoute
+  ChallengeRoute: typeof ChallengeRoute
+  ForecastRoute: typeof ForecastRoute
   LoginRoute: typeof LoginRoute
   StructureRoute: typeof StructureRoute
   TradeRoute: typeof TradeRoute
+  ApiAutopilotRoute: typeof ApiAutopilotRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -110,6 +161,20 @@ declare module '@tanstack/react-router' {
       path: '/agent'
       fullPath: '/agent'
       preLoaderRoute: typeof AgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/challenge': {
+      id: '/challenge'
+      path: '/challenge'
+      fullPath: '/challenge'
+      preLoaderRoute: typeof ChallengeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forecast': {
+      id: '/forecast'
+      path: '/forecast'
+      fullPath: '/forecast'
+      preLoaderRoute: typeof ForecastRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -133,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TradeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/autopilot': {
+      id: '/api/autopilot'
+      path: '/api/autopilot'
+      fullPath: '/api/autopilot'
+      preLoaderRoute: typeof ApiAutopilotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -146,9 +218,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgentRoute: AgentRoute,
+  ChallengeRoute: ChallengeRoute,
+  ForecastRoute: ForecastRoute,
   LoginRoute: LoginRoute,
   StructureRoute: StructureRoute,
   TradeRoute: TradeRoute,
+  ApiAutopilotRoute: ApiAutopilotRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

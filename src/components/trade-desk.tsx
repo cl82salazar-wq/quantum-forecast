@@ -179,10 +179,12 @@ export function TradeDesk() {
       }
     >
       <main className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:px-6 sm:py-6">
-        <div className="rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-muted-foreground sm:text-sm">
-          <span className="font-medium text-foreground">Paper trading only.</span>{" "}
-          Robinhood-style UX + the routing/PFOF/dark-pool layer brokers rarely
-          surface. No real brokerage orders.
+        <div className="rounded-lg border border-quantum/30 bg-quantum/5 px-3 py-3 text-xs text-muted-foreground sm:text-sm leading-relaxed">
+          <span className="font-medium text-foreground">Manual practice desk.</span>{" "}
+          Prefer the automatic Home robot if you’re new. Here you can buy or sell
+          yourself with <span className="text-foreground">pretend money</span> and
+          real prices. “Buy” spends cash to own a company; “Sell” turns shares back
+          into cash. No real brokerage — you can’t lose real money here.
         </div>
 
         {/* Portfolio strip — Robinhood-like equity hero */}
@@ -372,7 +374,7 @@ export function TradeDesk() {
                           <div>
                             <p className="text-sm font-medium">{p.symbol}</p>
                             <p className="text-xs text-muted-foreground">
-                              {p.qty} sh · avg {formatUsd(p.avgCost)}
+                              {p.qty.toFixed(4)} sh · avg {formatUsd(p.avgCost)}
                             </p>
                           </div>
                           <div className="text-right">
@@ -496,13 +498,14 @@ export function TradeDesk() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Shares</Label>
+                  <Label>Shares (fractional OK)</Label>
                   <input
                     type="number"
-                    min={1}
+                    min={0.0001}
+                    step={0.0001}
                     value={qty}
                     onChange={(e) =>
-                      setQty(Math.max(1, Number(e.target.value) || 1))
+                      setQty(Math.max(0.0001, Number(e.target.value) || 0.0001))
                     }
                     className="h-10 w-full rounded-md border border-border bg-bg px-3 text-sm tabular"
                   />
@@ -614,7 +617,24 @@ export function TradeDesk() {
                       resetAccount();
                   }}
                 >
-                  Reset paper account
+                  Reset paper ($100k)
+                </Button>
+                <Button
+                  variant="default"
+                  size="sm"
+                  className="mt-2 w-full"
+                  onClick={() => {
+                    if (
+                      window.confirm(
+                        "Start Super Heavy challenge? Paper book resets to $100.",
+                      )
+                    ) {
+                      useTradingStore.getState().startChallenge();
+                      window.location.href = "/challenge";
+                    }
+                  }}
+                >
+                  Super Heavy $100 challenge
                 </Button>
               </CardContent>
             </Card>

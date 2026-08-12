@@ -159,15 +159,16 @@ export function AgentConsole() {
       }
     >
       <main className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:px-6 sm:py-6">
-        <div className="flex gap-2 rounded-lg border border-warning/40 bg-warning/10 p-3 text-xs sm:text-sm">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+        <div className="flex gap-2 rounded-lg border border-quantum/30 bg-quantum/5 p-3 text-xs sm:text-sm">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-quantum" />
           <p className="text-muted-foreground leading-relaxed">
             <span className="font-medium text-foreground">
-              Continuous paper agent only.
+              Older optional robot (advanced).
             </span>{" "}
-            Grok/local quantum models trade a simulated book with live quotes —
-            never a real brokerage. Enabling “Grok commentary” calls the xAI API
-            at most once per 3 minutes on actual fills (when a key is available).
+            New users should stay on <span className="text-foreground">Home</span> —
+            the main Super Heavy robot already runs automatically with explanations.
+            This page is a second practice bot you start/stop yourself. Still pretend
+            money only.
           </p>
         </div>
 
