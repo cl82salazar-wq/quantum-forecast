@@ -288,7 +288,13 @@ function writeStateSync(state: PersistedAutopilotState): void {
   const tmp = `${file}.${process.pid}.tmp`;
   const payload = JSON.stringify(state, null, 2);
   fs.writeFileSync(tmp, payload, "utf8");
-  fs.renameSync(tmp, file);
+  try {
+    fs.renameSync(tmp, file);
+  } catch {
+    // Windows cannot always rename over an existing file
+    fs.copyFileSync(tmp, file);
+    fs.unlinkSync(tmp);
+  }
 }
 
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
