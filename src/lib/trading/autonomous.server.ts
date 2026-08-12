@@ -2,8 +2,9 @@
  * Server-side Super Heavy autopilot — fully autonomous paper desk.
  *
  * Starts on first ensureAutopilot() call (from any page / API poll).
- * Keeps a singleton book in process memory and ticks on a timer with
- * live Yahoo data. No human click required.
+ * Keeps a singleton book in process memory, restores from disk on boot,
+ * and persists after meaningful mutations so restarts keep the challenge.
+ * Ticks on a timer with live Yahoo data. No human click required.
  *
  * PAPER ONLY — never sends real brokerage orders.
  */
@@ -26,6 +27,11 @@ import {
   type ChallengeScored,
 } from "./challenge";
 import type { AutopilotSnapshot, BoardRow } from "./autopilot-types";
+import {
+  loadPersistedAutopilot,
+  persistAutopilotNow,
+  schedulePersistAutopilot,
+} from "./autopilot-persist.server";
 
 export type { AutopilotSnapshot, BoardRow } from "./autopilot-types";
 
@@ -71,6 +77,22 @@ const engine: Engine = {
   ticking: false,
   started: false,
 };
+
+function persistSnapshot(immediate = false): void {
+  const payload = {
+    account: engine.account,
+    meta: engine.meta,
+    decisions: engine.decisions,
+    board: engine.board,
+    tickCount: engine.tickCount,
+    lastTickAt: engine.lastTickAt,
+    lastError: engine.lastError,
+    statusLine: engine.statusLine,
+    seed: engine.seed,
+  };
+  if (immediate) persistAutopilotNow(payload);
+  else schedulePersistAutopilot(payload);
+}
 
 function slimBoard(scored: ChallengeScored[]): BoardRow[] {
   return scored.slice(0, 12).map((s) => ({
@@ -135,11 +157,14 @@ async function runOneTick(): Promise<void> {
   if (engine.ticking) return;
   engine.ticking = true;
   try {
+    const beforeKey = bookFingerprint();
     maybeRestart();
 
     // Freeze after win
     if (engine.meta.status === "won") {
       engine.lastTickAt = Date.now();
+      // Persist status/timestamp if book changed via maybeRestart path earlier
+      if (bookFingerprint() !== beforeKey) persistSnapshot();
       return;
     }
 
@@ -177,6 +202,7 @@ async function runOneTick(): Promise<void> {
 
     const eq = equity(account);
     engine.statusLine = `${new Date().toLocaleTimeString()} · ${decision.action.toUpperCase()} ${decision.symbol}${decision.qty != null ? ` ×${decision.qty}` : ""} · eq $${eq.toFixed(2)} · tick #${engine.tickCount} · ${decision.skipped ?? "ok"}`;
+    persistSnapshot();
   } catch (e) {
     engine.lastError = e instanceof Error ? e.message : String(e);
     engine.statusLine = `Autopilot error: ${engine.lastError}`;
@@ -186,13 +212,39 @@ async function runOneTick(): Promise<void> {
   }
 }
 
+function bookFingerprint(): string {
+  return JSON.stringify({
+    cash: engine.account.cash,
+    positions: engine.account.positions,
+    meta: engine.meta,
+    tickCount: engine.tickCount,
+  });
+}
+
 /** Idempotent — starts the autonomous loop once per process. */
 export function ensureAutopilot(): void {
   if (engine.started) return;
   engine.started = true;
-  engine.meta = bootMeta();
-  engine.account = freshBook();
-  engine.statusLine = "Autonomous Super Heavy online · first tick firing";
+
+  const restored = loadPersistedAutopilot();
+  if (restored) {
+    engine.account = restored.account;
+    engine.meta = restored.meta;
+    engine.decisions = restored.decisions;
+    engine.board = restored.board;
+    engine.tickCount = restored.tickCount;
+    engine.lastTickAt = restored.lastTickAt;
+    engine.lastError = restored.lastError;
+    engine.seed = restored.seed;
+    const eq = equity(engine.account);
+    engine.statusLine = `Restored paper book · eq $${eq.toFixed(2)} · tick #${engine.tickCount} · ${engine.meta.status}`;
+  } else {
+    engine.meta = bootMeta();
+    engine.account = freshBook();
+    engine.statusLine = "Autonomous Super Heavy online · first tick firing";
+    persistSnapshot(true);
+  }
+
   void runOneTick();
   const ms = Math.max(12, config.intervalSec) * 1000;
   engine.timer = setInterval(() => {
@@ -236,6 +288,7 @@ export function hardResetAutopilot(): AutopilotSnapshot {
   engine.tickCount = 0;
   engine.lastError = null;
   engine.statusLine = "Hard reset · autonomous $100 book relaunched";
+  persistSnapshot(true);
   void runOneTick();
   return getAutopilotSnapshot();
 }
